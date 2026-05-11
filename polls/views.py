@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponseRedirect
 from django.urls import reverse
-from django.contrib.auth import login, logout
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from .models import Question, Choice, UserVote
@@ -28,7 +28,6 @@ def results(request, question_id):
 def vote(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
 
-    # Check if user already voted
     if UserVote.objects.filter(user=request.user, question=question).exists():
         return render(request, 'polls/detail.html', {
             'question': question,
@@ -72,3 +71,11 @@ def register(request):
     else:
         form = RegisterForm()
     return render(request, 'registration/register.html', {'form': form})
+
+
+@login_required
+def my_votes(request):
+    votes = UserVote.objects.filter(
+        user=request.user
+    ).select_related('question', 'choice').order_by('-voted_at')
+    return render(request, 'polls/my_votes.html', {'votes': votes})

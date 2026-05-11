@@ -15,6 +15,7 @@
             {% if user.is_authenticated %}
                 <span class="navbar-text text-light me-3">Hello, {{ user.username }}</span>
                 <a class="nav-link text-light" href="{% url 'polls:index' %}">Home</a>
+		<a class="nav-link text-light" href="{% url 'polls:my_votes' %}">My Votes</a>
 		<form method="post" action="{% url 'logout' %}" class="d-inline">
     		    {% csrf_token %}
    		    <button type="submit" class="btn btn-outline-light btn-sm ms-2">Logout</button>
