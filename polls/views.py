@@ -1,7 +1,10 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from .models import Question, Choice
+from .forms import RegisterForm
 
 
 def index(request):
@@ -33,3 +36,16 @@ def vote(request, question_id):
         selected_choice.votes += 1
         selected_choice.save()
         return HttpResponseRedirect(reverse('polls:results', args=(question.id,)))
+
+
+def register(request):
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user,
+                  backend='django.contrib.auth.backends.ModelBackend')
+            return redirect('polls:index')
+    else:
+        form = RegisterForm()
+    return render(request, 'registration/register.html', {'form': form})
