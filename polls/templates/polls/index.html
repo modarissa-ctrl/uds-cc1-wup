@@ -1,18 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Polls</title>
-</head>
-<body>
-    <h1>Latest Polls</h1>
+{% extends 'polls/base.html' %}
+
+{% block title %}Latest Polls{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Latest Polls</h1>
     {% if latest_question_list %}
-        <ul>
+        <ul class="list-group">
         {% for question in latest_question_list %}
-            <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+            <li class="list-group-item">
+                <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a>
+            </li>
         {% endfor %}
         </ul>
     {% else %}
-        <p>No polls available.</p>
+        <p class="text-muted">No polls available.</p>
     {% endif %}
-</body>
-</html>
+{% endblock %}
